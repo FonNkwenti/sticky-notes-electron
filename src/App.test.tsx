@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 import App from './App';
 
@@ -8,7 +8,8 @@ describe('App Component', () => {
     window.ipcRenderer = {
       loadContent: vi.fn().mockResolvedValue('Initial note content'),
       saveContent: vi.fn(),
-    };
+      setAlwaysOnTop: vi.fn(),
+    } as any;
   });
 
   it('renders correctly and loads initial content', async () => {
@@ -28,5 +29,23 @@ describe('App Component', () => {
     render(<App />);
     const settingsBtn = screen.getByTitle('Settings');
     expect(settingsBtn).toBeInTheDocument();
+  });
+
+  it('toggles Always on Top', () => {
+    render(<App />);
+    const settingsBtn = screen.getByTitle('Settings');
+    fireEvent.click(settingsBtn);
+
+    const toggle = screen.getByLabelText('Always on Top');
+    expect(toggle).toBeInTheDocument();
+    expect(toggle).not.toBeChecked();
+
+    fireEvent.click(toggle);
+    expect(toggle).toBeChecked();
+    expect(window.ipcRenderer.setAlwaysOnTop).toHaveBeenCalledWith(true);
+
+    fireEvent.click(toggle);
+    expect(toggle).not.toBeChecked();
+    expect(window.ipcRenderer.setAlwaysOnTop).toHaveBeenCalledWith(false);
   });
 });
