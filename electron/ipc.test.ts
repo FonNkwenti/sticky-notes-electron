@@ -14,7 +14,12 @@ vi.mock('electron', () => {
     };
     loadURL = vi.fn();
     loadFile = vi.fn();
-    constructor() {}
+    setAlwaysOnTop = vi.fn();
+    
+    constructor() {
+      MockBrowserWindow.instances.push(this);
+    }
+    static instances: MockBrowserWindow[] = [];
   }
 
   return {
@@ -70,5 +75,21 @@ describe('Main Process IPC', () => {
     const result = await loadHandler();
     expect(fs.readFile).toHaveBeenCalledWith(expect.stringContaining('sticky-note.txt'), 'utf-8');
     expect(result).toBe('Mock Note Content');
+  });
+
+  it('set-always-on-top handler updates window state', async () => {
+     // Verify handler is registered (it won't be yet, so this part of test will fail or the lookup will return undefined)
+     const setAlwaysOnTopHandler = handlers['set-always-on-top'];
+     expect(setAlwaysOnTopHandler).toBeDefined();
+
+     const mockWin = (await import('electron')).BrowserWindow.instances[0];
+     expect(mockWin).toBeDefined();
+
+     // Call the handler
+     await setAlwaysOnTopHandler(null, true);
+     expect(mockWin.setAlwaysOnTop).toHaveBeenCalledWith(true, 'floating');
+
+     await setAlwaysOnTopHandler(null, false);
+     expect(mockWin.setAlwaysOnTop).toHaveBeenCalledWith(false, 'floating');
   });
 });
