@@ -20,7 +20,6 @@ function App() {
 
   useEffect(() => {
     // Load initial content
-    // @ts-ignore
     window.ipcRenderer.loadContent().then((data) => {
       if (data) setContent(data)
       else setContent("Welcome to your Sticky Note.\n\nType here...")
@@ -32,7 +31,6 @@ function App() {
 
   useEffect(() => {
     if (debouncedContent) {
-      // @ts-ignore
       window.ipcRenderer.saveContent(debouncedContent)
     }
   }, [debouncedContent])
