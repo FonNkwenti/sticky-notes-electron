@@ -10,8 +10,8 @@
 - [x] Task: Implement `set-always-on-top` handler in `electron/main.ts`. [fca3717]
 - [x] Task: Write failing test for the UI toggle in `src/App.tsx`. [f727fc2]
 - [x] Task: Implement Always-on-Top toggle in the Settings panel. [8e9466b]
-- [~] Task: Ensure the Always-on-Top state is persisted to the local file.
-- [ ] Task: Conductor - User Manual Verification 'Always-on-Top' (Protocol in workflow.md)
+- [x] Task: Ensure the Always-on-Top state is persisted to the local file. [3ca59d7]
+- [~] Task: Conductor - User Manual Verification 'Always-on-Top' (Protocol in workflow.md)
 
 ## Phase 3: Global Shortcut Toggle
 - [ ] Task: Write failing test for global shortcut registration and window toggling logic.
