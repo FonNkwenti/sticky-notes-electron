@@ -3,7 +3,7 @@
 ## Phase 1: Test Infrastructure
 - [x] Task: Install `vitest` and `@testing-library/react` and configure them in `vite.config.ts`. [2c98b21]
 - [x] Task: Create a basic "smoke test" for the React App component. [80425a3]
-- [~] Task: Setup a testing pattern for Electron Main process logic using mocks.
+- [x] Task: Setup a testing pattern for Electron Main process logic using mocks. [56c78af]
 
 ## Phase 2: Always-on-Top Functionality
 - [ ] Task: Write failing test for `set-always-on-top` IPC handler logic in the main process.
