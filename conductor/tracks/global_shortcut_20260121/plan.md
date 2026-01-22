@@ -6,7 +6,7 @@
 - [x] Task: Setup a testing pattern for Electron Main process logic using mocks. [56c78af]
 
 ## Phase 2: Always-on-Top Functionality
-- [ ] Task: Write failing test for `set-always-on-top` IPC handler logic in the main process.
+- [x] Task: Write failing test for `set-always-on-top` IPC handler logic in the main process. [1d0984d]
 - [ ] Task: Implement `set-always-on-top` handler in `electron/main.ts`.
 - [ ] Task: Write failing test for the UI toggle in `src/App.tsx`.
 - [ ] Task: Implement Always-on-Top toggle in the Settings panel.
