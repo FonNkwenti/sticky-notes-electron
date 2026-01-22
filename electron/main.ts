@@ -92,6 +92,28 @@ app.on('activate', () => {
 
 // IPC Handlers
 const NOTE_FILE = 'sticky-note.txt'
+const SETTINGS_FILE = 'settings.json'
+
+async function saveSettings(settings: any) {
+  const userDataPath = app.getPath('userData')
+  const filePath = path.join(userDataPath, SETTINGS_FILE)
+  try {
+    await fs.writeFile(filePath, JSON.stringify(settings, null, 2), 'utf-8')
+  } catch (error) {
+    console.error('Failed to save settings:', error)
+  }
+}
+
+async function loadSettings() {
+  const userDataPath = app.getPath('userData')
+  const filePath = path.join(userDataPath, SETTINGS_FILE)
+  try {
+    const data = await fs.readFile(filePath, 'utf-8')
+    return JSON.parse(data)
+  } catch (error) {
+    return {} 
+  }
+}
 
 ipcMain.handle('load-content', async () => {
   const userDataPath = app.getPath('userData')
@@ -104,6 +126,10 @@ ipcMain.handle('load-content', async () => {
   }
 })
 
+ipcMain.handle('get-settings', async () => {
+  return await loadSettings()
+})
+
 ipcMain.on('save-content', async (_event, content: string) => {
   const userDataPath = app.getPath('userData')
   const filePath = path.join(userDataPath, NOTE_FILE)
@@ -114,10 +140,22 @@ ipcMain.on('save-content', async (_event, content: string) => {
   }
 })
 
-ipcMain.on('set-always-on-top', (_event, alwaysOnTop: boolean) => {
+ipcMain.on('set-always-on-top', async (_event, alwaysOnTop: boolean) => {
   if (win) {
     win.setAlwaysOnTop(alwaysOnTop, 'floating')
   }
+  // Load existing settings to merge (or just overwrite if simple)
+  // For now, let's just save this property. In a real app we'd load first.
+  const currentSettings = await loadSettings()
+  await saveSettings({ ...currentSettings, alwaysOnTop })
 })
 
-app.whenReady().then(createWindow)
+app.whenReady().then(async () => {
+  createWindow()
+  
+  // Apply saved settings
+  const settings = await loadSettings()
+  if (settings.alwaysOnTop && win) {
+    win.setAlwaysOnTop(true, 'floating')
+  }
+})

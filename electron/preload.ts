@@ -22,4 +22,6 @@ contextBridge.exposeInMainWorld('ipcRenderer', {
   // You can expose other APTs you need here.
   saveContent: (content: string) => ipcRenderer.send('save-content', content),
   loadContent: () => ipcRenderer.invoke('load-content'),
+  setAlwaysOnTop: (alwaysOnTop: boolean) => ipcRenderer.send('set-always-on-top', alwaysOnTop),
+  getSettings: () => ipcRenderer.invoke('get-settings'),
 })

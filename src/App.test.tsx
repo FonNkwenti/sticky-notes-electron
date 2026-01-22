@@ -9,6 +9,7 @@ describe('App Component', () => {
       loadContent: vi.fn().mockResolvedValue('Initial note content'),
       saveContent: vi.fn(),
       setAlwaysOnTop: vi.fn(),
+      getSettings: vi.fn().mockResolvedValue({}),
     } as any;
   });
 
@@ -47,5 +48,18 @@ describe('App Component', () => {
     fireEvent.click(toggle);
     expect(toggle).not.toBeChecked();
     expect(window.ipcRenderer.setAlwaysOnTop).toHaveBeenCalledWith(false);
+  });
+
+  it('loads initial Always on Top state', async () => {
+    (window.ipcRenderer.getSettings as any) = vi.fn().mockResolvedValue({ alwaysOnTop: true });
+    
+    render(<App />);
+    const settingsBtn = screen.getByTitle('Settings');
+    fireEvent.click(settingsBtn);
+
+    const toggle = screen.getByLabelText('Always on Top');
+    await waitFor(() => {
+      expect(toggle).toBeChecked();
+    });
   });
 });

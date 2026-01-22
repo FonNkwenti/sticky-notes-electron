@@ -15,6 +15,7 @@ const useDebounce = (value: string, delay: number) => {
 function App() {
   const [content, setContent] = useState<string>("")
   const [opacity, setOpacity] = useState(0.95)
+  const [alwaysOnTop, setAlwaysOnTop] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
 
@@ -23,6 +24,13 @@ function App() {
     window.ipcRenderer.loadContent().then((data) => {
       if (data) setContent(data)
       else setContent("Welcome to your Sticky Note.\n\nType here...")
+    })
+
+    // Load settings
+    window.ipcRenderer.getSettings().then((settings) => {
+      if (settings && typeof settings.alwaysOnTop === 'boolean') {
+        setAlwaysOnTop(settings.alwaysOnTop)
+      }
     })
   }, [])
 
@@ -34,6 +42,11 @@ function App() {
       window.ipcRenderer.saveContent(debouncedContent)
     }
   }, [debouncedContent])
+
+  const handleAlwaysOnTopChange = (checked: boolean) => {
+    setAlwaysOnTop(checked)
+    window.ipcRenderer.setAlwaysOnTop(checked)
+  }
 
   return (
     <div 
@@ -107,6 +120,18 @@ function App() {
                  value={opacity}
                  onChange={(e) => setOpacity(parseFloat(e.target.value))}
                />
+            </div>
+
+            <div className="settings-control-group">
+               <label className="settings-label" style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
+                 <input 
+                   type="checkbox"
+                   checked={alwaysOnTop}
+                   onChange={(e) => handleAlwaysOnTopChange(e.target.checked)}
+                   aria-label="Always on Top"
+                 />
+                 Always on Top
+               </label>
             </div>
           </motion.div>
         )}

@@ -92,4 +92,25 @@ describe('Main Process IPC', () => {
      await setAlwaysOnTopHandler(null, false);
      expect(mockWin.setAlwaysOnTop).toHaveBeenCalledWith(false, 'floating');
   });
+
+  it('set-always-on-top handler persists state to file', async () => {
+    const setAlwaysOnTopHandler = handlers['set-always-on-top'];
+    
+    await setAlwaysOnTopHandler(null, true);
+    expect(fs.writeFile).toHaveBeenCalledWith(
+      expect.stringContaining('settings.json'), 
+      expect.stringContaining('true'), 
+      'utf-8'
+    );
+ });
+
+ it('get-settings handler returns parsed settings', async () => {
+  const getSettingsHandler = handlers['get-settings'];
+  expect(getSettingsHandler).toBeDefined();
+
+  (fs.readFile as any).mockResolvedValue(JSON.stringify({ alwaysOnTop: true }));
+
+  const settings = await getSettingsHandler();
+  expect(settings).toEqual({ alwaysOnTop: true });
+});
 });
