@@ -1,0 +1,20 @@
+# Plan: Global Shortcut and Always-on-Top
+
+## Phase 1: Test Infrastructure
+- [ ] Task: Install `vitest` and `@testing-library/react` and configure them in `vite.config.ts`.
+- [ ] Task: Create a basic "smoke test" for the React App component.
+- [ ] Task: Setup a testing pattern for Electron Main process logic using mocks.
+
+## Phase 2: Always-on-Top Functionality
+- [ ] Task: Write failing test for `set-always-on-top` IPC handler logic in the main process.
+- [ ] Task: Implement `set-always-on-top` handler in `electron/main.ts`.
+- [ ] Task: Write failing test for the UI toggle in `src/App.tsx`.
+- [ ] Task: Implement Always-on-Top toggle in the Settings panel.
+- [ ] Task: Ensure the Always-on-Top state is persisted to the local file.
+- [ ] Task: Conductor - User Manual Verification 'Always-on-Top' (Protocol in workflow.md)
+
+## Phase 3: Global Shortcut Toggle
+- [ ] Task: Write failing test for global shortcut registration and window toggling logic.
+- [ ] Task: Implement `globalShortcut` registration in `electron/main.ts`.
+- [ ] Task: Implement the window show/hide toggle logic in the Main process.
+- [ ] Task: Conductor - User Manual Verification 'Global Shortcut' (Protocol in workflow.md)
