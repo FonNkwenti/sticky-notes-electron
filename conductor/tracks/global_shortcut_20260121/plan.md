@@ -7,7 +7,7 @@
 
 ## Phase 2: Always-on-Top Functionality
 - [x] Task: Write failing test for `set-always-on-top` IPC handler logic in the main process. [1d0984d]
-- [ ] Task: Implement `set-always-on-top` handler in `electron/main.ts`.
+- [x] Task: Implement `set-always-on-top` handler in `electron/main.ts`. [fca3717]
 - [ ] Task: Write failing test for the UI toggle in `src/App.tsx`.
 - [ ] Task: Implement Always-on-Top toggle in the Settings panel.
 - [ ] Task: Ensure the Always-on-Top state is persisted to the local file.
