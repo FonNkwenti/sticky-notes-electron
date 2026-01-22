@@ -114,4 +114,10 @@ ipcMain.on('save-content', async (_event, content: string) => {
   }
 })
 
+ipcMain.on('set-always-on-top', (_event, alwaysOnTop: boolean) => {
+  if (win) {
+    win.setAlwaysOnTop(alwaysOnTop, 'floating')
+  }
+})
+
 app.whenReady().then(createWindow)
