@@ -68,6 +68,8 @@ function App() {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
+      <div className="drag-background" />
+
       {/* Header Controls (Top Right) */}
       <div className="header-controls no-drag">
         <button className="icon-btn" title="New Note">

@@ -19,6 +19,9 @@ vi.mock('electron', () => {
     isVisible = vi.fn();
     hide = vi.fn();
     show = vi.fn();
+    on = vi.fn();
+    setBounds = vi.fn();
+    getBounds = vi.fn().mockReturnValue({ x: 100, y: 100, width: 400, height: 600 });
     
     constructor() {
       MockBrowserWindow.instances.push(this);

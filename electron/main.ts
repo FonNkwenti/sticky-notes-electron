@@ -47,7 +47,7 @@ function createWindow() {
     // Let's stick to 'hidden' but ensure CSS handles drag.
     titleBarStyle: 'hidden', 
     trafficLightPosition: { x: 12, y: 12 },
-    resizable: false, // EXPLICITLY FALSE per user request
+    resizable: true, 
     minimizable: true,
     maximizable: false, // sticky notes usually don't maximize
     // msg: "hello", // Dummy property to verify I'm editing the right block? No, just valid config.
@@ -61,6 +61,9 @@ function createWindow() {
   // Make it always on top if desired (Numi feature), can be toggled later.
   // win.setAlwaysOnTop(true, 'floating')
 
+  win.on('resize', saveBounds)
+  win.on('move', saveBounds)
+
   // Test active push message to Renderer-process.
   win.webContents.on('did-finish-load', () => {
     win?.webContents.send('main-process-message', (new Date).toLocaleString())
@@ -72,6 +75,17 @@ function createWindow() {
     // win.loadFile('dist/index.html')
     win.loadFile(path.join(RENDERER_DIST, 'index.html'))
   }
+
+  // Restore settings
+  loadSettings().then(settings => {
+    if (!win) return
+    if (settings.bounds) {
+      win.setBounds(settings.bounds)
+    }
+    if (settings.alwaysOnTop) {
+      win.setAlwaysOnTop(true, 'floating')
+    }
+  })
 }
 
 // Quit when all windows are closed, except on macOS. There, it's common
@@ -93,6 +107,21 @@ app.on('activate', () => {
 // IPC Handlers
 const NOTE_FILE = 'sticky-note.txt'
 const SETTINGS_FILE = 'settings.json'
+
+let saveTimeout: NodeJS.Timeout | null = null
+
+function saveBounds() {
+  if (!win) return
+  if (saveTimeout) clearTimeout(saveTimeout)
+  
+  saveTimeout = setTimeout(async () => {
+    const bounds = win?.getBounds()
+    if (bounds) {
+      const currentSettings = await loadSettings()
+      await saveSettings({ ...currentSettings, bounds })
+    }
+  }, 500)
+}
 
 async function saveSettings(settings: any) {
   const userDataPath = app.getPath('userData')
@@ -157,12 +186,6 @@ ipcMain.on('update-settings', async (_event, newSettings: any) => {
 
 app.whenReady().then(async () => {
   createWindow()
-  
-  // Apply saved settings
-  const settings = await loadSettings()
-  if (settings.alwaysOnTop && win) {
-    win.setAlwaysOnTop(true, 'floating')
-  }
 
   globalShortcut.register('CommandOrControl+Shift+S', () => {
     if (win) {

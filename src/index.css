@@ -57,8 +57,18 @@ body, html {
   position: relative;
   transition: background-color 0.3s ease;
   overflow: hidden;
-  /* Make the whole BG draggable */
-  -webkit-app-region: drag; 
+  /* Resizing requires edges to be no-drag */
+  -webkit-app-region: no-drag; 
+}
+
+.drag-background {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  -webkit-app-region: drag;
+  z-index: 0;
 }
 
 .header-controls {
@@ -81,6 +91,9 @@ body, html {
   display: flex;
   flex-direction: column;
   padding: 40px 24px 40px 24px; /* Top/Bottom padding for controls */
+  position: relative;
+  z-index: 10;
+  pointer-events: none; /* Let clicks pass to drag-background */
 }
 
 .footer-controls {
@@ -139,6 +152,7 @@ body, html {
   color: #F5F5F5;
   caret-color: #FFD700;
   font-family: inherit;
+  pointer-events: auto; /* Restore interactivity */
 }
 
 .note-textarea::placeholder {
