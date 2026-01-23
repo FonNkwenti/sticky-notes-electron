@@ -4,5 +4,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-## [~] Track: Implement Global Shortcut and Always-on-Top
-*Link: [./conductor/tracks/global_shortcut_20260121/](./conductor/tracks/global_shortcut_20260121/)*
+## [~] Track: Add Fonts Feature
+*Link: [./conductor/tracks/fonts_20260122/](./conductor/tracks/fonts_20260122/)*
+
