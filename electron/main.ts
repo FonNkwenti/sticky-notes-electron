@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain } from 'electron'
+import { app, BrowserWindow, ipcMain, globalShortcut } from 'electron'
 import fs from 'node:fs/promises'
 // import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
@@ -158,4 +158,18 @@ app.whenReady().then(async () => {
   if (settings.alwaysOnTop && win) {
     win.setAlwaysOnTop(true, 'floating')
   }
+
+  globalShortcut.register('CommandOrControl+Shift+S', () => {
+    if (win) {
+      if (win.isVisible()) {
+        win.hide()
+      } else {
+        win.show()
+      }
+    }
+  })
+})
+
+app.on('will-quit', () => {
+  globalShortcut.unregisterAll()
 })

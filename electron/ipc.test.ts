@@ -1,11 +1,12 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest';
-import { ipcMain } from 'electron';
+import { ipcMain, globalShortcut } from 'electron';
 import fs from 'node:fs/promises';
 
 // Mock electron
 vi.mock('electron', () => {
   const ipcMainHandler = vi.fn();
   const ipcMainOn = vi.fn();
+  const globalShortcutRegister = vi.fn();
   
   class MockBrowserWindow {
     webContents = {
@@ -15,6 +16,9 @@ vi.mock('electron', () => {
     loadURL = vi.fn();
     loadFile = vi.fn();
     setAlwaysOnTop = vi.fn();
+    isVisible = vi.fn();
+    hide = vi.fn();
+    show = vi.fn();
     
     constructor() {
       MockBrowserWindow.instances.push(this);
@@ -34,6 +38,10 @@ vi.mock('electron', () => {
       handle: ipcMainHandler,
       on: ipcMainOn,
     },
+    globalShortcut: {
+        register: globalShortcutRegister,
+        unregisterAll: vi.fn(),
+    }
   };
 });
 
@@ -78,7 +86,6 @@ describe('Main Process IPC', () => {
   });
 
   it('set-always-on-top handler updates window state', async () => {
-     // Verify handler is registered (it won't be yet, so this part of test will fail or the lookup will return undefined)
      const setAlwaysOnTopHandler = handlers['set-always-on-top'];
      expect(setAlwaysOnTopHandler).toBeDefined();
 
@@ -113,4 +120,34 @@ describe('Main Process IPC', () => {
   const settings = await getSettingsHandler();
   expect(settings).toEqual({ alwaysOnTop: true });
 });
+
+  it('registers global shortcut and toggles window visibility', async () => {
+    const { globalShortcut, BrowserWindow } = await import('electron');
+    const mockWin = BrowserWindow.instances[0];
+
+    // Check registration
+    expect(globalShortcut.register).toHaveBeenCalledWith('CommandOrControl+Shift+S', expect.any(Function));
+
+    // Get the callback
+    // The first call to register might be the one we want.
+    // If other shortcuts are registered, we'd need to find the specific one.
+    // Assuming only one for now.
+    const callback = (globalShortcut.register as any).mock.calls.find((call: any[]) => call[0] === 'CommandOrControl+Shift+S')[1];
+    expect(callback).toBeDefined();
+    
+    // Case 1: Window is visible -> Hide
+    mockWin.isVisible.mockReturnValue(true);
+    callback();
+    expect(mockWin.hide).toHaveBeenCalled();
+    // In strict mode, we might verify it didn't call show, but let's just check the positive action first.
+
+    // Reset mocks
+    (mockWin.hide as any).mockClear();
+    (mockWin.show as any).mockClear();
+
+    // Case 2: Window is hidden -> Show
+    mockWin.isVisible.mockReturnValue(false);
+    callback();
+    expect(mockWin.show).toHaveBeenCalled();
+  });
 });
