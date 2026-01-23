@@ -13,8 +13,8 @@
 - [x] Task: Ensure the Always-on-Top state is persisted to the local file. [3ca59d7]
 - [x] Task: Conductor - User Manual Verification 'Always-on-Top' (Protocol in workflow.md)
 
-## Phase 3: Global Shortcut Toggle
+## Phase 3: Global Shortcut Toggle [checkpoint: 6ce3090]
 - [x] Task: Write failing test for global shortcut registration and window toggling logic. [c420097]
 - [x] Task: Implement `globalShortcut` registration in `electron/main.ts`. [c420097]
 - [x] Task: Implement the window show/hide toggle logic in the Main process. [c420097]
-- [~] Task: Conductor - User Manual Verification 'Global Shortcut' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Global Shortcut' (Protocol in workflow.md)
