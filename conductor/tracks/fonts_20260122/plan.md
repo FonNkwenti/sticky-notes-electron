@@ -6,7 +6,7 @@
 
 ## Phase 2: Implementation
 - [x] Task: Create a failing test for the Font Picker component (or Settings integration). [User-Validated]
-- [x] Task: Implement `FontPicker` control in the Settings panel.
-- [x] Task: Wire up the font selection to the Main textarea state.
-- [x] Task: Ensure font selection is persisted and restored on reload.
+- [x] Task: Implement `FontPicker` control in the Settings panel. [5420c98]
+- [x] Task: Wire up the font selection to the Main textarea state. [5420c98]
+- [x] Task: Ensure font selection is persisted and restored on reload. [5420c98]
 - [~] Task: Conductor - User Manual Verification 'Fonts' (Protocol in workflow.md)
