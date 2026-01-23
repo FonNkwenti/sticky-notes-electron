@@ -9,6 +9,7 @@ The primary users are general desktop users looking for a minimalistic, efficien
 ## Core Features
 - **Always-on-Top Functionality:** Notes remain visible above other open windows, ensuring important information is always within reach.
 - **Global Toggle:** A dedicated system-wide keyboard shortcut allows users to instantly hide or show their notes, providing quick access without cluttering the workspace.
+- **Customizable Fonts:** Support for multiple font families, including JetBrains Mono, for a personalized reading and writing experience.
 - **Plain Text Focus:** The application is optimized for plain text to ensure maximum speed and a distraction-free environment for capturing thoughts and reminders.
 
 ## Data Persistence

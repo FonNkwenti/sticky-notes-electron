@@ -4,6 +4,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-## [~] Track: Add Fonts Feature
+## [x] Track: Add Fonts Feature
 *Link: [./conductor/tracks/fonts_20260122/](./conductor/tracks/fonts_20260122/)*
 

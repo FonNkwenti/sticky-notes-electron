@@ -9,4 +9,4 @@
 - [x] Task: Implement `FontPicker` control in the Settings panel. [5420c98]
 - [x] Task: Wire up the font selection to the Main textarea state. [5420c98]
 - [x] Task: Ensure font selection is persisted and restored on reload. [5420c98]
-- [~] Task: Conductor - User Manual Verification 'Fonts' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Fonts' (Protocol in workflow.md)
