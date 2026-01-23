@@ -10,6 +10,7 @@ describe('App Component', () => {
       saveContent: vi.fn(),
       setAlwaysOnTop: vi.fn(),
       getSettings: vi.fn().mockResolvedValue({}),
+      updateSettings: vi.fn(),
     } as any;
   });
 
@@ -61,5 +62,19 @@ describe('App Component', () => {
     await waitFor(() => {
       expect(toggle).toBeChecked();
     });
+  });
+
+  it('changes font family', async () => {
+    render(<App />);
+    const settingsBtn = screen.getByTitle('Settings');
+    fireEvent.click(settingsBtn);
+
+    const fontSelect = screen.getByLabelText('Font');
+    expect(fontSelect).toBeInTheDocument();
+
+    fireEvent.change(fontSelect, { target: { value: 'JetBrains Mono' } });
+    
+    // Expect updateSettings to be called
+    expect(window.ipcRenderer.updateSettings).toHaveBeenCalledWith(expect.objectContaining({ fontFamily: 'JetBrains Mono' }));
   });
 });

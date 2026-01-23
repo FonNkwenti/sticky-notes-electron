@@ -24,4 +24,5 @@ contextBridge.exposeInMainWorld('ipcRenderer', {
   loadContent: () => ipcRenderer.invoke('load-content'),
   setAlwaysOnTop: (alwaysOnTop: boolean) => ipcRenderer.send('set-always-on-top', alwaysOnTop),
   getSettings: () => ipcRenderer.invoke('get-settings'),
+  updateSettings: (settings: any) => ipcRenderer.send('update-settings', settings),
 })

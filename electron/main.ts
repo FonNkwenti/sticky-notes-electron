@@ -150,6 +150,11 @@ ipcMain.on('set-always-on-top', async (_event, alwaysOnTop: boolean) => {
   await saveSettings({ ...currentSettings, alwaysOnTop })
 })
 
+ipcMain.on('update-settings', async (_event, newSettings: any) => {
+  const currentSettings = await loadSettings()
+  await saveSettings({ ...currentSettings, ...newSettings })
+})
+
 app.whenReady().then(async () => {
   createWindow()
   

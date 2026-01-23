@@ -3,6 +3,7 @@ export interface IpcRenderer {
   saveContent: (content: string) => Promise<void>;
   setAlwaysOnTop: (alwaysOnTop: boolean) => Promise<void>;
   getSettings: () => Promise<any>;
+  updateSettings: (settings: any) => Promise<void>;
 }
 
 declare global {

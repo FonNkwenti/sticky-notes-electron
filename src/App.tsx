@@ -15,6 +15,7 @@ const useDebounce = (value: string, delay: number) => {
 function App() {
   const [content, setContent] = useState<string>("")
   const [opacity, setOpacity] = useState(0.95)
+  const [fontFamily, setFontFamily] = useState<string>("sans-serif")
   const [alwaysOnTop, setAlwaysOnTop] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
@@ -28,8 +29,13 @@ function App() {
 
     // Load settings
     window.ipcRenderer.getSettings().then((settings) => {
-      if (settings && typeof settings.alwaysOnTop === 'boolean') {
-        setAlwaysOnTop(settings.alwaysOnTop)
+      if (settings) {
+        if (typeof settings.alwaysOnTop === 'boolean') {
+          setAlwaysOnTop(settings.alwaysOnTop)
+        }
+        if (settings.fontFamily) {
+          setFontFamily(settings.fontFamily)
+        }
       }
     })
   }, [])
@@ -46,6 +52,11 @@ function App() {
   const handleAlwaysOnTopChange = (checked: boolean) => {
     setAlwaysOnTop(checked)
     window.ipcRenderer.setAlwaysOnTop(checked)
+  }
+
+  const handleFontChange = (font: string) => {
+    setFontFamily(font)
+    window.ipcRenderer.updateSettings({ fontFamily: font })
   }
 
   return (
@@ -80,6 +91,7 @@ function App() {
           spellCheck={false}
           autoFocus
           placeholder="Type here..."
+          style={{ fontFamily }}
         />
       </motion.div>
       
@@ -123,7 +135,32 @@ function App() {
             </div>
 
             <div className="settings-control-group">
-               <label className="settings-label" style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
+               <label className="settings-label" htmlFor="font-select">Font</label>
+               <select 
+                 id="font-select"
+                 className="settings-select"
+                 value={fontFamily}
+                 onChange={(e) => handleFontChange(e.target.value)}
+                 style={{
+                   width: '100%',
+                   background: 'rgba(255, 255, 255, 0.1)',
+                   border: 'none',
+                   borderRadius: '4px',
+                   color: 'white',
+                   fontSize: '11px',
+                   padding: '4px',
+                   marginTop: '2px',
+                   outline: 'none'
+                 }}
+               >
+                 <option value="sans-serif">System UI</option>
+                 <option value="JetBrains Mono">JetBrains Mono</option>
+                 <option value="serif">Serif</option>
+               </select>
+            </div>
+
+            <div className="settings-control-group">
+               <label className="settings-label" style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', marginTop: '8px' }}>
                  <input 
                    type="checkbox"
                    checked={alwaysOnTop}
